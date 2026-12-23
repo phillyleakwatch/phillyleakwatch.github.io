@@ -26,11 +26,35 @@
       <a class="btn" href="#signup">Start your 30-day free trial</a>
       <p class="fine"><b>Holiday offer:</b> $2.99 a month for your first address, $1.99 for each additional, locked in for as long as you stay subscribed. Sign up by January 31. Cancel anytime.</p>
     </div>
-    <div class="shot">
-      <span class="tag">WATCH: possible slow leak</span>
-      <p>Example: water ran every hour overnight at about 1.5 gallons an hour, which is what a running toilet looks like.</p>
-      <div id="demoChart"></div>
+    <div class="rep">
+      <div class="rep-head"><div><b>2417 Sample St</b><span>Sample report · Monday, Dec 21</span></div><em>POSSIBLE LEAK</em></div>
+      <div class="rep-m"><div><span>Yesterday</span><b>274 gal</b></div><div><span>7-day avg</span><b>171 gal</b></div><div><span>Peak hour</span><b>31 gal · 7p</b></div></div>
+      <p class="rep-f">● Water never stopped overnight. Check toilets and fixtures.</p>
+      <p class="rep-f">● Yesterday 60% above the 7-day average</p>
+      <div id="repChart"></div>
     </div>
+    <script>
+    (function(){
+      var h=[6,6,6,6,6,6,9,24,18,8,7,9,11,8,7,9,14,26,31,19,12,10,8,7],
+          d=[["Tue",91],["Wed",104],["Thu",96],["Fri",118],["Sat",249],["Sun",262],["Mon",274]],
+          W=640,s='<svg viewBox="0 0 '+W+' 400" width="100%" font-family="inherit" font-size="14">',
+          x0=4,bw=(W-x0-4)/24,base=230,max=33;
+      s+='<text x="0" y="18" font-size="17" font-weight="700" fill="#14182b">Gallons by hour</text>';
+      s+='<rect x="'+(x0+bw)+'" y="30" width="'+(bw*5)+'" height="'+(base-30)+'" fill="#f1f3f9"/><text x="'+(x0+bw*3.5)+'" y="48" text-anchor="middle" fill="#6b7085">overnight</text>';
+      h.forEach(function(v,i){var bh=v/max*165,x=x0+i*bw+bw*0.12,c=(i>=1&&i<=5)?'#e5484d':'#2f6fde';
+        s+='<rect x="'+x+'" y="'+(base-bh)+'" width="'+(bw*0.76)+'" height="'+bh+'" rx="2" fill="'+c+'"/>';
+        s+='<text x="'+(x+bw*0.38)+'" y="'+(base-bh-5)+'" text-anchor="middle" fill="#14182b">'+v+'</text>';
+        if(i%2==1){var e=(i+1)%24;s+='<text x="'+(x+bw*0.38)+'" y="250" text-anchor="middle" fill="#6b7085">'+((e%12)||12)+(e<12?'a':'p')+'</text>';}});
+      s+='<text x="0" y="292" font-size="17" font-weight="700" fill="#14182b">Last 7 days</text>';
+      var dw=(W-8)/7,avg=171;
+      d.forEach(function(p,i){var bh=p[1]/274*62,x=4+i*dw+dw*0.2,c=i==6?'#2f6fde':'#b9cdf3';
+        s+='<rect x="'+x+'" y="'+(376-bh)+'" width="'+(dw*0.6)+'" height="'+bh+'" rx="2" fill="'+c+'"/>';
+        s+='<text x="'+(x+dw*0.3)+'" y="'+(371-bh)+'" text-anchor="middle" fill="#14182b">'+p[1]+'</text>';
+        s+='<text x="'+(x+dw*0.3)+'" y="396" text-anchor="middle" fill="#6b7085">'+p[0]+'</text>';});
+      var ay=376-avg/274*62;s+='<line x1="4" x2="'+(W-4)+'" y1="'+ay+'" y2="'+ay+'" stroke="#8b8d98" stroke-dasharray="5 4"/>';
+      document.getElementById('repChart').innerHTML=s+'</svg>';
+    })();
+    </script>
   </div>
 </div>
 
@@ -55,42 +79,6 @@
       <div class="card"><h3><span class="dot" style="background:var(--amber)"></span>Steady overnight use</h3><p>Water running between 1 and 6 AM, while residents sleep, is the classic sign of a slow leak.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--blue)"></span>Sudden or rising days</h3><p>A day far above normal, or use creeping up over several days, so you can check before the bill arrives.</p></div>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>What lands in your inbox</h2>
-    <p class="sub">A sample report. A toilet started running on Saturday: water never stopped overnight and daily use jumped, so the report flagged it right away.</p>
-    <div class="rep">
-      <div class="rep-head"><div><b>2417 Sample St</b><span>Sample report · Monday, Dec 21</span></div><em>POSSIBLE LEAK</em></div>
-      <div class="rep-m"><div><span>Yesterday</span><b>274 gal</b></div><div><span>3-day avg</span><b>262 gal</b></div><div><span>7-day avg</span><b>171 gal</b></div><div><span>30-day avg</span><b>121 gal</b></div><div><span>Peak hour</span><b>31 gal · 7p</b></div></div>
-      <p class="rep-f">● Water never stopped: lowest hour was 6 gal. Continuous flow, check toilets and fixtures</p>
-      <p class="rep-f">● Yesterday 60% above 7-day average</p>
-      <div id="repChart"></div>
-    </div>
-    <script>
-    (function(){
-      var h=[6,6,6,6,6,6,9,24,18,8,7,9,11,8,7,9,14,26,31,19,12,10,8,7],
-          d=[["Tue",91],["Wed",104],["Thu",96],["Fri",118],["Sat",249],["Sun",262],["Mon",274]],
-          W=700,s='<svg viewBox="0 0 '+W+' 330" width="100%" font-family="inherit" font-size="11">',
-          x0=34,bw=(W-x0-10)/24,top=200,base=190,max=35;
-      s+='<text x="0" y="14" font-size="13" font-weight="700" fill="#1c2033">Gallons by hour</text>';
-      s+='<rect x="'+(x0+bw*0.5)+'" y="24" width="'+(bw*5)+'" height="166" fill="#f1f3f9"/><text x="'+(x0+bw*3)+'" y="38" text-anchor="middle" fill="#8b8d98">overnight</text>';
-      h.forEach(function(v,i){var bh=v/max*150,x=x0+i*bw+bw*0.14,c=(i>=1&&i<=5)?'#e5484d':'#2f6fde';
-        s+='<rect x="'+x+'" y="'+(base-bh)+'" width="'+(bw*0.72)+'" height="'+bh+'" rx="2" fill="'+c+'"/>';
-        s+='<text x="'+(x+bw*0.36)+'" y="'+(base-bh-4)+'" text-anchor="middle" fill="#1c2033">'+v+'</text>';
-        var e=(i+1)%24;s+='<text x="'+(x+bw*0.36)+'" y="205" text-anchor="middle" fill="#8b8d98">'+((e%12)||12)+(e<12?'a':'p')+'</text>';});
-      s+='<text x="0" y="240" font-size="13" font-weight="700" fill="#1c2033">Last 7 days</text>';
-      var dw=(W-x0-10)/7,avg=171;
-      d.forEach(function(p,i){var bh=p[1]/300*60,x=x0+i*dw+dw*0.25,c=i==6?'#2f6fde':'#b9cdf3';
-        s+='<rect x="'+x+'" y="'+(310-bh)+'" width="'+(dw*0.5)+'" height="'+bh+'" rx="2" fill="'+c+'"/>';
-        s+='<text x="'+(x+dw*0.25)+'" y="'+(306-bh)+'" text-anchor="middle" fill="#1c2033">'+p[1]+'</text>';
-        s+='<text x="'+(x+dw*0.25)+'" y="325" text-anchor="middle" fill="#8b8d98">'+p[0]+'</text>';});
-      var ay=310-avg/300*60;s+='<line x1="'+x0+'" x2="'+(W-10)+'" y1="'+ay+'" y2="'+ay+'" stroke="#8b8d98" stroke-dasharray="4 3"/>';
-      document.getElementById('repChart').innerHTML=s+'</svg>';
-    })();
-    </script>
   </div>
 </section>
 
@@ -167,28 +155,6 @@
   <div class="wrap">© 2026 Philly Leak Watch · <a href="terms.html">Terms and Conditions</a> · Not affiliated with the City of Philadelphia or the Philadelphia Water Department.</div>
 </footer>
 
-<script>
-(function(){
-  var v=[0,1.5,1.5,1.5,1.5,1.5,3.7,18.7,44.9,29.2,1.5,8.2,2.2,0,3,4.5,22.4,6,1.5,3.7,1.5,3.7,3.7,0];
-  var W=480,H=220,L=28,B=24,T=14,top=50,cw=(W-L-6)/24;
-  function y(x){return H-B-(x/top)*(H-B-T);}
-  function lab(h){var e=(h+1)%24;return ((e%12)||12)+(e<12?'a':'p');}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Example hourly water use chart" style="width:100%;height:auto">';
-  s+='<rect x="'+(L+cw)+'" y="'+T+'" width="'+(cw*5)+'" height="'+(H-B-T)+'" fill="#f4f5fa"/>';
-  s+='<text x="'+(L+cw*3.5)+'" y="'+(T+10)+'" font-size="8" fill="#6b7085" text-anchor="middle">overnight</text>';
-  for(var g=0;g<=50;g+=10){s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#e9ecf3"/><text x="'+(L-4)+'" y="'+(y(g)+3)+'" font-size="8" fill="#6b7085" text-anchor="end">'+g+'</text>';}
-  v.forEach(function(x,h){
-    var bx=L+cw*h+cw*0.15,w=cw*0.7;
-    if(x>0){
-      s+='<rect x="'+bx+'" y="'+y(x)+'" width="'+w+'" height="'+(H-B-y(x))+'" rx="1" fill="'+((h>=1&&h<=5)?'#e5484d':'#2f6fde')+'"/>';
-      s+='<text x="'+(bx+w/2)+'" y="'+(y(x)-3)+'" font-size="7" fill="#14182b" text-anchor="middle">'+Math.round(x)+'</text>';
-    }
-    s+='<text x="'+(bx+w/2)+'" y="'+(H-B+11)+'" font-size="6.5" fill="#6b7085" text-anchor="middle">'+lab(h)+'</text>';
-  });
-  s+='<text x="'+L+'" y="9" font-size="10" font-weight="700" fill="#14182b">Gallons by hour, yesterday</text></svg>';
-  document.getElementById('demoChart').innerHTML=s;
-})();
-</script>
 <script>
 (function(){
   var C = window.PLW_CONFIG || {};
