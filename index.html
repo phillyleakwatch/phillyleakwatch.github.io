@@ -22,7 +22,7 @@
     <div>
       <div class="eyebrow">For Philadelphia property owners</div>
       <h1>Catch running toilets and leaks before the water bill does.</h1>
-      <p class="lede">Every day around noon you get one email showing each property's water use, hour by hour, with a clear alert when something looks like a leak. No devices to install, and no passwords to share.</p>
+      <p class="lede">Get a report every day showing each property's water use and recent history, with a clear alert when something looks like a leak. No devices to install and no passwords to share.</p>
       <a class="btn" href="#signup">Start your 30-day free trial</a>
       <p class="fine">$2.99 a month for your first address, $1.99 for each additional address. Cancel anytime.</p>
     </div>
@@ -39,8 +39,8 @@
     <h2>How it works</h2>
     <p class="sub">The Philadelphia Water Department's meters already record hourly use. We read that data and turn it into a report you can understand in ten seconds.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Enter your access code</h3><p>Just the 9-digit access code and ZIP code from your water bill, plus the email for your report. You keep your own login and pay your bills as usual.</p></div>
-      <div class="step"><div class="n">2</div><h3>We connect your meter</h3><p>Within one business day we link your account and email you a confirmation.</p></div>
+      <div class="step"><div class="n">1</div><h3>Enter your access code</h3><p>Just the 9-digit access code and ZIP code from your water bill, plus the email address where you want your daily report sent. It can be any email you like. You keep your own water login and pay your bills as usual.</p></div>
+      <div class="step"><div class="n">2</div><h3>We connect your meter</h3><p>We link your account the same day, so your first report arrives the next day.</p></div>
       <div class="step"><div class="n">3</div><h3>Get your daily report</h3><p>Yesterday's hourly chart, your 3-, 7- and 30-day averages, and an alert if anything looks wrong.</p></div>
     </div>
   </div>
@@ -52,9 +52,22 @@
     <p class="sub">A healthy property drops to zero water use for at least an hour every day. When it doesn't, something is running.</p>
     <div class="grid3">
       <div class="card"><h3><span class="dot" style="background:var(--red)"></span>Water that never stops</h3><p>Use in every hour of the day usually means a running toilet or a leaking fixture.</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--amber)"></span>Steady overnight use</h3><p>Water running between 1 and 6 AM, while tenants sleep, is the classic sign of a slow leak.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--amber)"></span>Steady overnight use</h3><p>Water running between 1 and 6 AM, while residents sleep, is the classic sign of a slow leak.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--blue)"></span>Sudden or rising days</h3><p>A day far above normal, or use creeping up over several days, so you can check before the bill arrives.</p></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Find a leak in 1 day, not 4</h2>
+    <p class="sub">The Water Department's free leak alert only goes out after four straight days of continuous use. Our report flags it the next morning, and it also catches overnight trickles and rising days that never trigger the City's alert.</p>
+    <div class="grid3">
+      <div class="card"><h3>About $96 a month</h3><p>A typical Philadelphia home's water and sewer bill, according to the Water Department.</p></div>
+      <div class="card"><h3>About $100 more a month</h3><p>A leaking toilet wasting around 200 gallons a day (the EPA's average) can roughly double a typical bill.</p></div>
+      <div class="card"><h3>About $700 more a month</h3><p>A toilet stuck running at about a gallon a minute. Every day you catch it sooner is money saved.</p></div>
+    </div>
+    <p class="fine">Leak costs are our estimates at current Philadelphia water and sewer rates.</p>
   </div>
 </section>
 
@@ -71,8 +84,9 @@
 
       <form id="signupForm" novalidate>
         <div class="field">
-          <label for="email">Email for your daily report</label>
+          <label for="email">Email address to send your daily report to</label>
           <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="help">This is where your reports go. It doesn't need to match the email on your water account.</p>
         </div>
 
         <div id="props"></div>
@@ -106,6 +120,7 @@
   <div class="wrap narrow faq">
     <h2>Questions</h2>
     <details><summary>Do you need my water account password?</summary><p>No. Only the 9-digit access code and service ZIP code printed on your water bill. You keep your own login, and nothing changes about how you pay.</p></details>
+    <details><summary>Doesn't the Water Department already send leak alerts?</summary><p>Only after four days of continuous use. We flag it the next morning, and we also catch overnight trickles and rising usage that never trigger the City's alert.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. Philadelphia's water meters already record hourly use. We read that data and send it to you in a clearer format.</p></details>
     <details><summary>How current is the data?</summary><p>The Water Department posts each day's readings the next morning, so your noon email covers the day before. It won't catch a burst pipe in real time, but it's very good at catching the slow leaks that quietly run up a bill.</p></details>
     <details><summary>How does billing work?</summary><p>Your first 30 days are free. After that you're billed monthly: $2.99 for your first address and $1.99 for each additional one. Cancel before the trial ends and you're never charged.</p></details>
