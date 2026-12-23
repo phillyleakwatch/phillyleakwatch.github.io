@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're signed up | Philly Leak Watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="logo" href="./">Philly <span>Leak Watch</span></a></div>
+</header>
+<section>
+  <div class="wrap narrow" style="text-align:center">
+    <div style="font-size:48px">💧</div>
+    <h1 style="font-size:36px">You're all set.</h1>
+    <p class="lede" style="margin:0 auto 18px">Your 30-day free trial has started. We'll connect your meter within one business day and email you when your first report is on the way.</p>
+    <p class="fine" id="ref"></p>
+  </div>
+</section>
+<script>
+  try {
+    var s = JSON.parse(sessionStorage.getItem('plw_signup') || 'null');
+    if (s) document.getElementById('ref').textContent = 'Sign-up reference: ' + s.id;
+  } catch (x) {}
+</script>
+</body>
+</html>

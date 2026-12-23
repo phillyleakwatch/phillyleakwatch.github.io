@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philly Leak Watch | Daily water leak alerts for Philadelphia properties</title>
+<meta name="description" content="A daily email with each Philadelphia property's hourly water use and an alert when something looks like a leak. No devices, no passwords. 30 days free.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./">Philly <span>Leak Watch</span></a>
+    <a class="nav-cta" href="#signup">Start free trial →</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">For Philadelphia property owners</div>
+      <h1>Catch running toilets and leaks before the water bill does.</h1>
+      <p class="lede">Every day around noon you get one email showing each property's water use, hour by hour, with a clear alert when something looks like a leak. No devices to install, and no passwords to share.</p>
+      <a class="btn" href="#signup">Start your 30-day free trial</a>
+      <p class="fine">$2.99 a month for your first address, $1.99 for each additional address. Cancel anytime.</p>
+    </div>
+    <div class="shot">
+      <span class="tag">WATCH: possible slow leak</span>
+      <p>Example: water ran every hour overnight at about 1.5 gallons an hour, which is what a running toilet looks like.</p>
+      <div id="demoChart"></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">The Philadelphia Water Department's meters already record hourly use. We read that data and turn it into a report you can understand in ten seconds.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Enter your access code</h3><p>Just the 9-digit access code and ZIP code from your water bill, plus the email for your report. You keep your own login and pay your bills as usual.</p></div>
+      <div class="step"><div class="n">2</div><h3>We connect your meter</h3><p>Within one business day we link your account and email you a confirmation.</p></div>
+      <div class="step"><div class="n">3</div><h3>Get your daily report</h3><p>Yesterday's hourly chart, your 3-, 7- and 30-day averages, and an alert if anything looks wrong.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>What it catches</h2>
+    <p class="sub">A healthy property drops to zero water use for at least an hour every day. When it doesn't, something is running.</p>
+    <div class="grid3">
+      <div class="card"><h3><span class="dot" style="background:var(--red)"></span>Water that never stops</h3><p>Use in every hour of the day usually means a running toilet or a leaking fixture.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--amber)"></span>Steady overnight use</h3><p>Water running between 1 and 6 AM, while tenants sleep, is the classic sign of a slow leak.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--blue)"></span>Sudden or rising days</h3><p>A day far above normal, or use creeping up over several days, so you can check before the bill arrives.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap narrow">
+    <h2>Start your free trial</h2>
+    <p class="sub">30 days free. After that, billing is monthly, and you can cancel anytime.</p>
+
+    <div class="panel">
+      <div class="price-line">
+        <div class="price-pill"><b>$2.99</b><span>per month, first address</span></div>
+        <div class="price-pill"><b>$1.99</b><span>per month, each additional address</span></div>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="email">Email for your daily report</label>
+          <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div id="props"></div>
+        <button type="button" class="link-btn" id="addProp">+ Add another address</button>
+
+        <div class="total">
+          <span id="totalLabel">1 address</span>
+          <b id="totalAmt">$2.99/mo</b>
+        </div>
+        <p class="help" id="qtyHint" style="margin:-8px 0 18px"></p>
+
+        <label class="check">
+          <input type="checkbox" id="agree" required>
+          <span>I own or manage these properties, I authorize Philly Leak Watch to view their water usage and billing information using the access codes above, and I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a>.</span>
+        </label>
+
+        <button class="btn" type="submit" id="submitBtn" style="width:100%">Continue to secure checkout</button>
+        <p class="fine" style="text-align:center">You won't be charged today. Your card is billed when the 30-day trial ends. Payments are handled by Stripe.</p>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="where">
+        <div><b style="color:var(--ink)">Where's my access code?</b><br>It's the 9-digit access code printed on your Philadelphia water bill.</div>
+        <div><b style="color:var(--ink)">Is this safe?</b><br>We never ask for your password. The access code only lets us view usage and bills, and you can cancel anytime.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow faq">
+    <h2>Questions</h2>
+    <details><summary>Do you need my water account password?</summary><p>No. Only the 9-digit access code and service ZIP code printed on your water bill. You keep your own login, and nothing changes about how you pay.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>No. Philadelphia's water meters already record hourly use. We read that data and send it to you in a clearer format.</p></details>
+    <details><summary>How current is the data?</summary><p>The Water Department posts each day's readings the next morning, so your noon email covers the day before. It won't catch a burst pipe in real time, but it's very good at catching the slow leaks that quietly run up a bill.</p></details>
+    <details><summary>How does billing work?</summary><p>Your first 30 days are free. After that you're billed monthly: $2.99 for your first address and $1.99 for each additional one. Cancel before the trial ends and you're never charged.</p></details>
+    <details><summary>How do I cancel?</summary><p>Use the "manage subscription" link in any Stripe receipt, or email us.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Philly Leak Watch · <a href="terms.html">Terms and Conditions</a> · Not affiliated with the City of Philadelphia or the Philadelphia Water Department.</div>
+</footer>
+
+<script>
+(function(){
+  var v=[0,1.5,1.5,1.5,1.5,1.5,3.7,18.7,44.9,29.2,1.5,8.2,2.2,0,3,4.5,22.4,6,1.5,3.7,1.5,3.7,3.7,0];
+  var W=480,H=220,L=28,B=24,T=14,top=50,cw=(W-L-6)/24;
+  function y(x){return H-B-(x/top)*(H-B-T);}
+  function lab(h){var e=(h+1)%24;return ((e%12)||12)+(e<12?'a':'p');}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Example hourly water use chart" style="width:100%;height:auto">';
+  s+='<rect x="'+(L+cw)+'" y="'+T+'" width="'+(cw*5)+'" height="'+(H-B-T)+'" fill="#f4f5fa"/>';
+  s+='<text x="'+(L+cw*3.5)+'" y="'+(T+10)+'" font-size="8" fill="#6b7085" text-anchor="middle">overnight</text>';
+  for(var g=0;g<=50;g+=10){s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#e9ecf3"/><text x="'+(L-4)+'" y="'+(y(g)+3)+'" font-size="8" fill="#6b7085" text-anchor="end">'+g+'</text>';}
+  v.forEach(function(x,h){
+    var bx=L+cw*h+cw*0.15,w=cw*0.7;
+    if(x>0){
+      s+='<rect x="'+bx+'" y="'+y(x)+'" width="'+w+'" height="'+(H-B-y(x))+'" rx="1" fill="'+((h>=1&&h<=5)?'#e5484d':'#2f6fde')+'"/>';
+      s+='<text x="'+(bx+w/2)+'" y="'+(y(x)-3)+'" font-size="7" fill="#14182b" text-anchor="middle">'+Math.round(x)+'</text>';
+    }
+    s+='<text x="'+(bx+w/2)+'" y="'+(H-B+11)+'" font-size="6.5" fill="#6b7085" text-anchor="middle">'+lab(h)+'</text>';
+  });
+  s+='<text x="'+L+'" y="9" font-size="10" font-weight="700" fill="#14182b">Gallons by hour, yesterday</text></svg>';
+  document.getElementById('demoChart').innerHTML=s;
+})();
+</script>
+<script>
+(function(){
+  var C = window.PLW_CONFIG || {};
+  var props = document.getElementById('props');
+  var n = 0;
+
+  function money(x){ return '$' + x.toFixed(2); }
+  function digits(s){ return (s || '').replace(/\D/g, ''); }
+
+  function addProp(){
+    n++;
+    var div = document.createElement('div');
+    div.className = 'prop';
+    div.innerHTML =
+      '<div class="prop-head"><span class="ttl"></span>' +
+      '<button type="button" class="link-btn remove">Remove</button></div>' +
+      '<div class="prop-row">' +
+        '<div><label>Water access code (9 digits)</label>' +
+        '<input type="text" class="code" inputmode="numeric" maxlength="11" placeholder="123456789"></div>' +
+        '<div><label>Service ZIP code</label>' +
+        '<input type="text" class="zip" inputmode="numeric" maxlength="5" placeholder="19146"></div>' +
+      '</div>';
+    div.querySelector('.remove').onclick = function(){ div.remove(); refresh(); };
+    props.appendChild(div);
+    refresh();
+  }
+
+  function refresh(){
+    var rows = props.querySelectorAll('.prop');
+    rows.forEach(function(r, i){
+      r.querySelector('.ttl').textContent = 'Address ' + (i + 1);
+      r.querySelector('.remove').style.display = rows.length > 1 ? '' : 'none';
+    });
+    var k = rows.length;
+    var total = C.PRICE_FIRST + Math.max(0, k - 1) * C.PRICE_EXTRA;
+    document.getElementById('totalLabel').textContent = k + (k === 1 ? ' address' : ' addresses') + ' after your free trial';
+    document.getElementById('totalAmt').textContent = money(total) + '/mo';
+    document.getElementById('qtyHint').textContent = (k === 1 ? '' : 'On the checkout page, set the quantity to ' + k + ' (one per address).');
+  }
+
+  document.getElementById('addProp').onclick = addProp;
+  addProp();
+
+  document.getElementById('signupForm').onsubmit = function(e){
+    e.preventDefault();
+    var err = document.getElementById('err');
+    err.textContent = '';
+    var email = document.getElementById('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+
+    var list = [];
+    var bad = false;
+    props.querySelectorAll('.prop').forEach(function(r, i){
+      var code = digits(r.querySelector('.code').value);
+      var zip = digits(r.querySelector('.zip').value);
+      if (code.length !== 9 || zip.length !== 5) { bad = 'Address ' + (i + 1) + ': the access code must be 9 digits and the ZIP code 5 digits.'; }
+      list.push({ access_code: code, zip: zip });
+    });
+    if (bad) { err.textContent = bad; return; }
+    if (!document.getElementById('agree').checked) { err.textContent = 'Please check the authorization box to continue.'; return; }
+
+    if (!/^https:\/\//.test(C.SIGNUP_ENDPOINT || '') || !/^https:\/\//.test(C.STRIPE_LINK || '')) {
+      err.textContent = 'Sign-ups open soon. Please check back shortly.'; return;
+    }
+
+    var signupId = 'PLW-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var payload = {
+      signup_id: signupId,
+      email: email,
+      properties: list,
+      address_count: list.length,
+      monthly_total: +(C.PRICE_FIRST + (list.length - 1) * C.PRICE_EXTRA).toFixed(2),
+      consent: true,
+      page: location.href
+    };
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try { sessionStorage.setItem('plw_signup', JSON.stringify({ id: signupId, count: list.length })); } catch (x) {}
+
+    var go = function(){
+      var url = C.STRIPE_LINK + (C.STRIPE_LINK.indexOf('?') < 0 ? '?' : '&') +
+        'prefilled_email=' + encodeURIComponent(email) +
+        '&client_reference_id=' + encodeURIComponent(signupId);
+      location.href = url;
+    };
+    fetch(C.SIGNUP_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(go, function(){
+        btn.disabled = false; btn.textContent = 'Continue to secure checkout';
+        err.textContent = 'Something went wrong saving your sign-up. Please try again.';
+      });
+  };
+})();
+</script>
+</body>
+</html>
