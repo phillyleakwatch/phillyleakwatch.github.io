@@ -96,3 +96,18 @@ footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 @media(max-width:420px){.rep-m{grid-template-columns:repeat(2,1fr)}}
 .rep-m div{background:#f6f7fb;border-radius:8px;padding:8px 10px}.rep-m span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.rep-m b{font-size:15px}
 .rep-f{color:var(--red);font-size:13px;margin:2px 0}#repChart{margin-top:14px}
+.hero{padding:36px 0 44px}
+h1{font-size:40px;margin-bottom:14px}
+.lede{font-size:18px;margin-bottom:22px}
+.hero .wrap{align-items:start}
+@media (max-width:820px){
+  header .wrap{height:54px}
+  .hero{padding:18px 0 28px}
+  .hero .wrap{gap:22px}
+  .eyebrow{display:none}
+  h1{font-size:28px;margin-bottom:10px}
+  .lede{font-size:16px;margin-bottom:16px}
+  .hero .btn{display:block;text-align:center;padding:13px 20px;font-size:16px}
+  .hero .fine{font-size:13px;margin-top:10px}
+  .rep{padding:16px 14px}
+}
