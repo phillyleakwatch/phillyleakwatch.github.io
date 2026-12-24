@@ -23,6 +23,8 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
 .btn:hover{background:var(--blue-dk)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .fine{font-size:14px;color:var(--muted);margin-top:12px}
+.speed{display:inline-block;background:#fdecec;border-left:4px solid var(--red);color:var(--ink);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:16px;line-height:1.45}
+.speed b{color:var(--red)}
 .shot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 12px 40px rgba(20,24,43,.08)}
 .shot .tag{display:inline-block;background:#fff4e5;color:#b25e00;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:10px}
 .shot p{font-size:14px;color:var(--muted);margin-bottom:10px}

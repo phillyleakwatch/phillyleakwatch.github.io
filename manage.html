@@ -74,7 +74,7 @@
   var C = window.PLW_CONFIG || {};
   var props = document.getElementById('props');
   function digits(s){ return (s || '').replace(/\D/g, ''); }
-  document.getElementById('priceTxt').textContent = '$' + (C.PRICE_FIRST||2.99).toFixed(2) + ' for your first address and $' + (C.PRICE_EXTRA||0.99).toFixed(2) + ' for each additional';
+  document.getElementById('priceTxt').textContent = '$' + (C.PRICE_FIRST||4.99).toFixed(2) + ' for your first address and $' + (C.PRICE_EXTRA||0.99).toFixed(2) + ' for each additional';
 
   function addProp(){
     var div = document.createElement('div');
