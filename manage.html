@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add or remove properties | Philly Leak Alert</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 </head>
@@ -72,7 +74,7 @@
   var C = window.PLW_CONFIG || {};
   var props = document.getElementById('props');
   function digits(s){ return (s || '').replace(/\D/g, ''); }
-  document.getElementById('priceTxt').textContent = '$' + (C.PRICE_FIRST||1.99).toFixed(2) + ' for your first address and $' + (C.PRICE_EXTRA||0.99).toFixed(2) + ' for each additional';
+  document.getElementById('priceTxt').textContent = '$' + (C.PRICE_FIRST||2.99).toFixed(2) + ' for your first address and $' + (C.PRICE_EXTRA||0.99).toFixed(2) + ' for each additional';
 
   function addProp(){
     var div = document.createElement('div');

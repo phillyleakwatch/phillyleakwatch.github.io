@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philly Leak Alert | Daily water leak alerts for Philadelphia properties</title>
 <meta name="description" content="A daily email with each Philadelphia property's hourly water use and an alert when something looks like a leak. No devices, no passwords. 30 days free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Philly Leak Alert">
+<meta property="og:title" content="Philly Leak Alert: daily water leak alerts for Philadelphia properties">
+<meta property="og:description" content="A daily email with each property's water use and an alert when something looks like a leak. No devices, no passwords. 30 days free.">
+<meta property="og:url" content="https://phillyleakalert.com/">
+<meta property="og:image" content="https://phillyleakalert.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phillyleakalert.com/og.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 </head>
@@ -24,7 +36,7 @@
       <h1>Catch running toilets and leaks before the water bill does.</h1>
       <p class="lede">Get a report every day showing each property's water use and recent history, with a clear alert when something looks like a leak. No devices to install and no passwords to share.</p>
       <a class="btn" href="#signup">Start your 30-day free trial</a>
-      <p class="fine"><b>Holiday offer:</b> $1.99 a month for your first address, $0.99 for each additional (regularly $2.99 and $1.99), locked in for as long as you stay subscribed. Sign up by January 31. Cancel anytime.</p>
+      <p class="fine">$2.99 a month for your first address, $0.99 for each additional. Pay yearly and save 16%. Cancel anytime.</p>
     </div>
     <div class="rep">
       <div class="rep-head"><div><b>2417 Sample St</b><span>Sample report · Monday, Dec 21</span></div><em>POSSIBLE LEAK</em></div>
@@ -97,12 +109,16 @@
 <section class="signup" id="signup">
   <div class="wrap narrow">
     <h2>Start your free trial</h2>
-    <p class="sub">30 days free. After that, billing is monthly, and you can cancel anytime. <b>Holiday offer:</b> sign up by January 31 and your price is locked in for as long as you stay.</p>
+    <p class="sub">30 days free. After that, pay monthly or yearly, and cancel anytime.</p>
 
     <div class="panel">
+      <div class="plan-toggle" role="radiogroup" aria-label="Billing plan">
+        <button type="button" class="plan on" data-plan="monthly" role="radio" aria-checked="true">Monthly</button>
+        <button type="button" class="plan" data-plan="yearly" role="radio" aria-checked="false">Yearly <em>Save 16%</em></button>
+      </div>
       <div class="price-line">
-        <div class="price-pill"><b>$1.99</b><span>per month, first address</span></div>
-        <div class="price-pill"><b>$0.99</b><span>per month, each additional address</span></div>
+        <div class="price-pill"><b id="pFirst">$2.99</b><span id="pFirstL">per month, first address</span></div>
+        <div class="price-pill"><b id="pExtra">$0.99</b><span id="pExtraL">per month, each additional address</span></div>
       </div>
 
       <form id="signupForm" novalidate>
@@ -117,9 +133,10 @@
 
         <div class="total">
           <span id="totalLabel">1 address</span>
-          <b id="totalAmt">$1.99/mo</b>
+          <b id="totalAmt">$2.99/mo</b>
         </div>
-        <p class="help" id="qtyHint" style="margin:-8px 0 18px"></p>
+        <p class="help" id="saveHint" style="margin:-8px 0 6px"></p>
+        <p class="help" id="qtyHint" style="margin:0 0 18px"></p>
 
         <label class="check">
           <input type="checkbox" id="agree" required>
@@ -146,7 +163,7 @@
     <details><summary>Doesn't the Water Department already send leak alerts?</summary><p>Only after four days of continuous use. We flag it the next morning, and we also catch overnight trickles and rising usage that never trigger the City's alert.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. Philadelphia's water meters already record hourly use. We read that data and send it to you in a clearer format.</p></details>
     <details><summary>How current is the data?</summary><p>The Water Department posts each day's readings the next morning, so your noon email covers the day before. It won't catch a burst pipe in real time, but it's very good at catching the slow leaks that quietly run up a bill.</p></details>
-    <details><summary>How does billing work?</summary><p>Your first 30 days are free. After that you're billed monthly: $1.99 for your first address and $0.99 for each additional one with the holiday offer (regularly $2.99 and $1.99). Cancel before the trial ends and you're never charged.</p></details>
+    <details><summary>How does billing work?</summary><p>Your first 30 days are free. After that, monthly is $2.99 for your first address and $0.99 for each additional one. Yearly is $29.99 for your first address and $9.99 for each additional one (about $2.50 and $0.83 a month, 16% less). Cancel before the trial ends and you're never charged.</p></details>
     <details><summary>How do I add or remove a property later?</summary><p>Use the <a href="manage.html">add or remove properties</a> page. Enter the email you signed up with and the changes, and we'll update your reports and billing.</p></details>
     <details><summary>How do I cancel?</summary><p>Anytime, in one click: <a href="https://billing.stripe.com/p/login/cNiaEQazycib52EaDwbV600">manage or cancel your subscription</a>. Enter the email you signed up with and Stripe sends you a secure link.</p></details>
   </div>
@@ -190,12 +207,37 @@
       r.querySelector('.remove').style.display = rows.length > 1 ? '' : 'none';
     });
     var k = rows.length;
-    var total = C.PRICE_FIRST + Math.max(0, k - 1) * C.PRICE_EXTRA;
+    var P = PLANS[plan];
+    var total = P.first + Math.max(0, k - 1) * P.extra;
     document.getElementById('totalLabel').textContent = k + (k === 1 ? ' address' : ' addresses') + ' after your free trial';
-    document.getElementById('totalAmt').textContent = money(total) + '/mo';
+    document.getElementById('pFirst').textContent = money(P.first);
+    document.getElementById('pExtra').textContent = money(P.extra);
+    document.getElementById('pFirstL').textContent = 'per ' + P.unit + ', first address' + (plan === 'yearly' ? ' (' + money(P.first / 12) + '/mo)' : '');
+    document.getElementById('pExtraL').textContent = 'per ' + P.unit + ', each additional' + (plan === 'yearly' ? ' (' + money(P.extra / 12) + '/mo)' : ' address');
+    if (plan === 'yearly') {
+      var m = PLANS.monthly, monthlyYear = (m.first + Math.max(0, k - 1) * m.extra) * 12;
+      document.getElementById('totalAmt').textContent = money(total) + '/yr';
+      document.getElementById('saveHint').innerHTML = 'That works out to <b>' + money(total / 12) + '/mo</b>. You save <b>' + money(monthlyYear - total) + ' a year</b> compared with paying monthly (' + money(monthlyYear) + ').';
+    } else {
+      var y = PLANS.yearly, yearTotal = y.first + Math.max(0, k - 1) * y.extra;
+      document.getElementById('totalAmt').textContent = money(total) + '/mo';
+      document.getElementById('saveHint').innerHTML = 'Or pay yearly: ' + money(yearTotal) + '/yr (' + money(yearTotal / 12) + '/mo) and save ' + money(total * 12 - yearTotal) + '.';
+    }
     document.getElementById('qtyHint').textContent = (k === 1 ? '' : 'On the checkout page, set the quantity to ' + k + ' (one per address).');
   }
 
+  var PLANS = {
+    monthly: { first: C.PRICE_FIRST, extra: C.PRICE_EXTRA, unit: 'month', link: C.STRIPE_LINK },
+    yearly: { first: C.YEARLY_FIRST, extra: C.YEARLY_EXTRA, unit: 'year', link: C.STRIPE_LINK_YEARLY }
+  };
+  var plan = 'monthly';
+  document.querySelectorAll('.plan').forEach(function(b){
+    b.onclick = function(){
+      plan = b.getAttribute('data-plan');
+      document.querySelectorAll('.plan').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      refresh();
+    };
+  });
   document.getElementById('addProp').onclick = addProp;
   addProp();
 
@@ -217,7 +259,7 @@
     if (bad) { err.textContent = bad; return; }
     if (!document.getElementById('agree').checked) { err.textContent = 'Please check the authorization box to continue.'; return; }
 
-    if (!/^https:\/\//.test(C.SIGNUP_ENDPOINT || '') || !/^https:\/\//.test(C.STRIPE_LINK || '')) {
+    if (!/^https:\/\//.test(C.SIGNUP_ENDPOINT || '') || !/^https:\/\//.test(PLANS[plan].link || '')) {
       err.textContent = 'Sign-ups open soon. Please check back shortly.'; return;
     }
 
@@ -227,7 +269,8 @@
       email: email,
       properties: list,
       address_count: list.length,
-      monthly_total: +(C.PRICE_FIRST + (list.length - 1) * C.PRICE_EXTRA).toFixed(2),
+      plan: plan,
+      monthly_total: +(PLANS[plan].first + (list.length - 1) * PLANS[plan].extra).toFixed(2),
       consent: true,
       page: location.href
     };
@@ -237,7 +280,8 @@
     try { sessionStorage.setItem('plw_signup', JSON.stringify({ id: signupId, count: list.length })); } catch (x) {}
 
     var go = function(){
-      var url = C.STRIPE_LINK + (C.STRIPE_LINK.indexOf('?') < 0 ? '?' : '&') +
+      var link = PLANS[plan].link;
+      var url = link + (link.indexOf('?') < 0 ? '?' : '&') +
         'prefilled_email=' + encodeURIComponent(email) +
         '&client_reference_id=' + encodeURIComponent(signupId);
       location.href = url;
