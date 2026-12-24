@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add or remove properties | Philly Leak Alert</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./">Philly <span>Leak Alert</span></a>
+    <a class="nav-cta" href="./#signup">Start free trial →</a>
+  </div>
+</header>
+
+<section class="signup">
+  <div class="wrap narrow">
+    <h2>Add or remove properties</h2>
+    <p class="sub">Already a customer? Tell us what to change. Reports for a new address start the day after we add it.</p>
+
+    <div class="panel">
+      <form id="manageForm" novalidate>
+        <div class="field">
+          <label for="email">The email you signed up with</label>
+          <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <h3 style="margin:8px 0 10px">Add addresses</h3>
+        <div id="props"></div>
+        <button type="button" class="link-btn" id="addProp">+ Add an address</button>
+
+        <h3 style="margin:26px 0 10px">Remove addresses</h3>
+        <div class="field">
+          <label for="remove">Street address(es) to stop monitoring</label>
+          <textarea id="remove" rows="3" placeholder="e.g. 2417 Sample St" style="width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfd4e2;border-radius:10px"></textarea>
+        </div>
+
+        <p class="help" style="margin-bottom:16px">Your monthly charge will be updated to match: <span id="priceTxt"></span>.</p>
+
+        <label class="check">
+          <input type="checkbox" id="agree" required>
+          <span>I own or manage any properties I'm adding, and I authorize Philly Leak Alert to view their water usage and billing information under the <a href="terms.html" target="_blank">Terms and Conditions</a>.</span>
+        </label>
+
+        <button class="btn" type="submit" id="submitBtn" style="width:100%">Send changes</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div id="done" style="display:none;text-align:center;padding:20px 0">
+        <h3>Got it, thanks!</h3>
+        <p class="sub" style="margin:8px auto 0">We'll make the change and email you when it's done.</p>
+        <p style="margin-top:18px"><a href="./">Back to home</a></p>
+      </div>
+
+      <div class="where">
+        <div><b style="color:var(--ink)">Want to cancel everything?</b><br><a href="https://billing.stripe.com/p/login/cNiaEQazycib52EaDwbV600">Manage or cancel your subscription</a> anytime.</div>
+        <div><b style="color:var(--ink)">Where's my access code?</b><br>It's the 9-digit access code printed on your Philadelphia water bill.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Philly Leak Alert · <a href="terms.html">Terms and Conditions</a> · Not affiliated with the City of Philadelphia or the Philadelphia Water Department.</div>
+</footer>
+
+<script>
+(function(){
+  var C = window.PLW_CONFIG || {};
+  var props = document.getElementById('props');
+  function digits(s){ return (s || '').replace(/\D/g, ''); }
+  document.getElementById('priceTxt').textContent = '$' + (C.PRICE_FIRST||1.99).toFixed(2) + ' for your first address and $' + (C.PRICE_EXTRA||0.99).toFixed(2) + ' for each additional';
+
+  function addProp(){
+    var div = document.createElement('div');
+    div.className = 'prop';
+    div.innerHTML =
+      '<div class="prop-head"><span class="ttl">New address</span>' +
+      '<button type="button" class="link-btn remove">Remove</button></div>' +
+      '<div class="prop-row">' +
+        '<div><label>Water access code (9 digits)</label>' +
+        '<input type="text" class="code" inputmode="numeric" maxlength="11" placeholder="123456789"></div>' +
+        '<div><label>Service ZIP code</label>' +
+        '<input type="text" class="zip" inputmode="numeric" maxlength="5" placeholder="19146"></div>' +
+      '</div>';
+    div.querySelector('.remove').onclick = function(){ div.remove(); };
+    props.appendChild(div);
+  }
+  document.getElementById('addProp').onclick = addProp;
+
+  document.getElementById('manageForm').onsubmit = function(e){
+    e.preventDefault();
+    var err = document.getElementById('err'); err.textContent = '';
+    var email = document.getElementById('email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter the email you signed up with.'; return; }
+    var add = [], bad = false;
+    props.querySelectorAll('.prop').forEach(function(p){
+      var c = digits(p.querySelector('.code').value), z = digits(p.querySelector('.zip').value);
+      if (!c && !z) return;
+      if (c.length !== 9 || z.length !== 5) bad = true; else add.push({access_code: c, zip: z});
+    });
+    if (bad) { err.textContent = 'Each new address needs a 9-digit access code and a 5-digit ZIP code.'; return; }
+    var remove = document.getElementById('remove').value.trim();
+    if (!add.length && !remove) { err.textContent = 'Add or remove at least one address.'; return; }
+    if (add.length && !document.getElementById('agree').checked) { err.textContent = 'Please check the authorization box to add addresses.'; return; }
+    if (!C.SIGNUP_ENDPOINT || /PASTE/.test(C.SIGNUP_ENDPOINT)) { err.textContent = 'This form is not available yet.'; return; }
+    var btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'Sending...';
+    fetch(C.SIGNUP_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({type:'change', email: email, add: add, remove: remove.slice(0, 2000), consent: document.getElementById('agree').checked})})
+    .then(function(){ document.getElementById('manageForm').style.display='none'; document.getElementById('done').style.display='block'; })
+    .catch(function(){ btn.disabled = false; btn.textContent = 'Send changes'; err.textContent = 'Something went wrong. Please try again.'; });
+  };
+})();
+</script>
+</body>
+</html>
