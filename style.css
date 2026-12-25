@@ -127,8 +127,8 @@ h1{font-size:40px;margin-bottom:14px}
   h2{font-size:24px}
   .sub{font-size:15px;margin-bottom:22px}
   .stats{grid-template-columns:1fr;gap:10px}
-  .stat{display:flex;align-items:center;gap:14px;padding:14px 16px}
-  .stat b{font-size:24px;flex:none;width:108px;margin:0;white-space:nowrap}
+  .stat{display:block;padding:14px 16px}
+  .stat b{font-size:24px;margin:0 0 2px}
   .stat p{font-size:14px}
   .steps{gap:10px}
   .step{display:flex;gap:14px;align-items:flex-start;padding:16px}
